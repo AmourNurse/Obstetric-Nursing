@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amour · Obstetric Nursing Practical</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#17201c; --muted:#6b7a72; --line:#e3e1da;
+  --brand:#1f4d3d; --brand-2:#2f6b53; --ok:#1f6b45; --ok-bg:#e7f2ea; --bad:#a4322a; --bad-bg:#fbeceb;
+  --warn:#b45309; --chip:#efeee8; --shadow:0 1px 2px rgba(20,30,25,.06),0 8px 24px rgba(20,30,25,.05);
+}
+html[data-theme="dark"]{
+  --bg:#101614; --card:#17201d; --ink:#e8eee9; --muted:#93a39a; --line:#26332d;
+  --brand:#7fb59a; --brand-2:#5d9b7e; --ok:#8fd6ae; --ok-bg:#17301f; --bad:#f0a49e; --bad-bg:#33191a;
+  --warn:#e0a15a; --chip:#22302a; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Naskh Arabic","Segoe UI Arabic",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 96px}
+header.top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.brand{font-weight:800;letter-spacing:-.4px;font-size:22px}
+.brand span{color:var(--brand)}
+.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:15px;cursor:pointer;line-height:1}
+.iconbtn[aria-pressed="true"]{border-color:var(--brand);color:var(--brand)}
+.spacer{flex:1}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:430px){.grid{grid-template-columns:1fr}}
+.mode{display:flex;flex-direction:column;gap:3px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;box-shadow:var(--shadow);color:var(--ink)}
+.mode b{font-size:15px}
+.mode small{color:var(--muted);font-size:12.5px;line-height:1.35}
+.mode:hover{border-color:var(--brand)}
+.lec{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;margin-bottom:8px;color:var(--ink);box-shadow:var(--shadow)}
+.lec .no{width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+html[data-theme="dark"] .lec .no{color:#0d1512}
+.lec .t{flex:1;min-width:0}
+.lec .t b{display:block;font-size:14.5px;line-height:1.3}
+.lec .t small{color:var(--muted);font-size:12px}
+.lec .c{font-size:12px;color:var(--muted);white-space:nowrap}
+.lec .pg{font-size:11px;color:var(--brand);background:var(--chip);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.bar .meta{font-size:13px;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--brand);font-size:14px;background:var(--chip);padding:4px 10px;border-radius:999px}
+.timer[data-low="1"]{color:var(--bad);background:var(--bad-bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.qhead{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:11.5px;color:var(--muted)}
+.qhead .n{background:var(--brand);color:#fff;border-radius:7px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11.5px}
+html[data-theme="dark"] .qhead .n{color:#0d1512}
+.chip{background:var(--chip);border-radius:999px;padding:2px 9px}
+.flag{background:#f6e7c8;color:#7a5200;border-radius:999px;padding:2px 9px}
+.qtext{font-size:17px;font-weight:650;line-height:1.4;margin:0 0 12px}
+.arline{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--chip);direction:rtl;text-align:right;font-size:15px;line-height:1.7}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:transparent;border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;cursor:pointer;color:var(--ink);font-size:15px;line-height:1.4}
+.opt .l{font-weight:700;color:var(--muted);min-width:14px}
+.opt[data-state="ok"]{background:var(--ok-bg);border-color:var(--ok)}
+.opt[data-state="bad"]{background:var(--bad-bg);border-color:var(--bad)}
+.opt[data-state="pick"]{border-color:var(--brand)}
+.opt:disabled{cursor:default;opacity:.95}
+.btn{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:12px;padding:11px 16px;font-size:15px;font-weight:600;cursor:pointer}
+html[data-theme="dark"] .btn{color:#0d1512}
+.btn.ghost{background:transparent;color:var(--brand)}
+html[data-theme="dark"] .btn.ghost{color:var(--brand);border-color:var(--brand)}
+.iconbtn svg{width:17px;height:17px;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.beats{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);direction:rtl;text-align:right;font-size:14.5px}
+.beat{margin-bottom:7px}
+.beat b{color:var(--brand)}
+.beat.w b{color:var(--warn)}
+.ansbox{display:inline-block;background:var(--brand);color:#fff;border-radius:6px;padding:0 8px;font-weight:700;font-size:13px;margin-inline-start:6px}
+html[data-theme="dark"] .ansbox{color:#0d1512}
+.steps{list-style:none;padding:0;margin:0 0 10px}
+.steps li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;display:flex;gap:10px;font-size:15px}
+.steps li[data-pick="1"]{border-color:var(--brand);background:var(--ok-bg)}
+.steps li .pos{font-weight:700;color:var(--brand);min-width:18px}
+.steps li[data-state="ok"]{background:var(--ok-bg);border-color:var(--ok)}
+.steps li[data-state="bad"]{background:var(--bad-bg);border-color:var(--bad)}
+table.match{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}
+table.match td,table.match th{border:1px solid var(--line);padding:8px;vertical-align:top}
+table.match th{background:var(--chip);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+select{width:100%;padding:8px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px}
+.essay-en{background:var(--chip);border-inline-start:3px solid var(--brand);border-radius:10px;padding:11px 13px;font-size:15px;margin:10px 0}
+.res{text-align:center;padding:26px 16px}
+.res .big{font-size:46px;font-weight:800;color:var(--brand);line-height:1}
+.res .lbl{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.list{margin-top:16px;text-align:left}
+.wrongitem{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px;background:var(--card)}
+.wrongitem b{color:var(--bad)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.toast.show{opacity:1}
+.footnote{color:var(--muted);font-size:12.5px;margin-top:18px;line-height:1.5}
+.hidden{display:none !important}
+.lecwrap{display:flex;gap:8px;align-items:stretch;margin-bottom:8px}
+.lecwrap .lec{margin-bottom:0;flex:1}
+.lecRetry{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--card);border:1px solid var(--warn);color:var(--warn);border-radius:14px;padding:8px 12px;cursor:pointer;font-size:12px;font-weight:700;font-family:inherit;box-shadow:var(--shadow);min-width:52px;padding:6px 10px}
+.lecRetry .n{font-size:16px;font-weight:800;line-height:1}
+.lecRetry:hover{background:var(--chip)}
+.lec .best{font-size:11px;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:2px 8px;white-space:nowrap;font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(10,20,16,.45);display:flex;align-items:center;justify-content:center;padding:18px;z-index:60}
+.modal.hidden{display:none}
+.modalcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;max-width:420px;width:100%;box-shadow:var(--shadow);text-align:center}
+.modalcard b{display:block;font-size:17px;color:var(--brand);margin-bottom:6px}
+.modalcard .meta{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:14px}
+.modalcard .row{margin-top:0;flex-direction:column;align-items:stretch}
+.retrycard{margin-top:14px;border:1px solid var(--brand);background:var(--card);border-radius:16px;padding:14px;text-align:center;box-shadow:var(--shadow)}
+.retrycard b{display:block;font-size:16px;color:var(--brand);margin-bottom:4px}
+.retrycard .meta{color:var(--muted);font-size:13px;margin-bottom:8px}
+.retrycard .btn{font-size:15.5px;padding:12px 20px}
+.ayahcard{position:relative;margin-top:14px;padding:22px 20px 15px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:center;box-shadow:var(--shadow)}
+.ayahcard::before{content:"";position:absolute;inset:5px;border:1px solid var(--warn);border-radius:11px;opacity:.4;pointer-events:none}
+.ayahcard .verse{position:relative;direction:rtl;font-family:"Noto Naskh Arabic","Traditional Arabic","Segoe UI Arabic",Georgia,serif;font-size:21px;line-height:2.1;font-weight:600;color:var(--brand);padding:0 6px}
+.ayahcard .cite{position:relative;display:inline-block;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);direction:rtl;font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Amour</div>
+    <div class="spacer"></div>
+    <button class="iconbtn" id="btnSound" title="Sound" aria-pressed="true"><//button>
+    <button class="iconbtn" id="btnTheme" title="Dark mode" aria-pressed="false"><//button>
+  </header>
+  <p dir="rtl" style="text-align:center;color:#1f4d3d;font-size:15px;margin:4px 0 8px;font-family:'Noto Naskh Arabic',system-ui,sans-serif">صلّوا على النبي ﷺ</p>
+  <p class="sub">Obstetric Nursing Practical · <span dir="rtl">بنك أسئلة تمريض نساء وتوليد</span></p>
+  <p style="font-weight:700;color:#1f4d3d;font-size:15px;margin:-2px 0 12px">Amour Bank · Obstetrics</p>
+  <div id="progressNote" dir="rtl" style="background:#fff8e6;border:1px solid #f0dca8;color:#6b4a06;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.6;margin:0 0 14px">الشغل جارٍ: الدفعة الأولى (تقييم ما قبل الولادة، ٥٠ سؤال) جاهزة ومحلولة. باقي الدفعات بتتنزل واحدة واحدة. كمان ٣ صفحات من الورق ناقصة من الصور: صفحة ٧ (س ٥١-٥٨)، صفحة ٩ (س ٦٨-٧٧)، صفحة ١٣ (س ١٠١-١٠٩).</div>
+
+  <section id="screen-home">
+    <h2>Choose a mode</h2>
+    <div class="grid">
+      <button class="mode" data-mode="study"><b>Study</b><small>Answer, then see the reason straight away. Arabic translation on tap.</small></button>
+      <button class="mode" data-mode="exam"><b>Exam</b><small>Timer running, nothing revealed until you finish.</small></button>
+      <button class="mode" data-mode="reveal"><b>Reveal</b><small>The answer and the explanation are shown from the start.</small></button>
+      <button class="mode" data-mode="review"><b>Review flagged</b><small>Only the questions marked «راجعها» or «ناقص في الورق».</small></button>
+    </div>
+    <h2>Pick a lecture</h2>
+    <div id="lecList"></div>
+    <p class="footnote">Every question keeps the college paper's wording. The correct answer, «ليه دي صح» and «أهم خيار غلط» are in Egyptian Arabic. Book page ranges come from the table of contents; the papers carry no printed page numbers.</p>
+  </section>
+
+  <section id="screen-quiz" class="hidden">
+    <div class="bar">
+      <button class="iconbtn" id="btnBack" title="رجوع للرئيسية" aria-label="رجوع للرئيسية">←</button>
+      <span class="meta" id="qMeta"></span>
+      <div class="spacer"></div>
+      <span class="timer hidden" id="timer">30:00</span>
+      <button class="iconbtn" id="btnAr" aria-pressed="false" title="Arabic translation">ع</button>
+    </div>
+    <div id="qHost"></div>
+  </section>
+
+  <section id="screen-result" class="hidden">
+    <div class="card res">
+      <div class="lbl">Score</div>
+      <div class="big" id="scoreBig">0%</div>
+      <div id="scoreSub" class="meta" style="color:var(--muted);margin-top:6px"></div>
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="btnAgain">Try again</button>
+        <button class="btn ghost" id="btnHome">Home</button>
+        <button class="btn ghost" id="btnSaveImg">Save as image</button>
+      </div>
+    </div>
+    <div id="retryCard" class="retrycard hidden" dir="rtl">
+      <b>الأسئلة اللي غلطت فيها</b>
+      <div class="meta" id="retrySub"></div>
+      <div class="row" style="justify-content:center"><button class="btn" id="btnRetry">حل الأسئلة اللي غلطت فيها</button></div>
+    </div>
+    <div id="ayahCard" class="ayahcard hidden" dir="rtl">
+      <div class="verse" id="ayahText"></div>
+      <div class="cite" id="ayahCite"></div>
+    </div>
+    <div class="list" id="wrongList"></div>
+  </section>
+
+  <footer style="margin-top:34px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;text-align:center">
+    <b style="color:var(--ink);font-weight:700">Amour</b> &middot; Obstetric Nursing Practical &middot; batch 1 of 5 live<br>
+    Made by Amour for the Women's Health and Obstetrics practical exam.
+  </footer>
+</div>
+<div class="modal hidden" id="resumeModal">
+  <div class="modalcard" dir="rtl">
+    <b>عندك تقدم محفوظ</b>
+    <div class="meta" id="resumeSub"></div>
+    <div class="row">
+      <button class="btn" id="btnResumeGo">كمّل من حيث وقفت</button>
+      <button class="btn ghost" id="btnResumeNew">ابدأ من جديد</button>
+      <button class="btn ghost" id="btnResumeBack">رجوع</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const DATA = {"lectures":[{"id":"b1","no":"1","en":"Antenatal assessment","ar":"تقييم ما قبل الولادة","page":"book pp. 4-7","count":50},{"id":"b2","no":"2","en":"Abdominal exam, FHR, vaginal exam, episiotomy","ar":"فحص البطن، نبض الجنين، الفحص المهبلي، الشق الجراحي","page":"Q51-155","count":0},{"id":"b3","no":"3","en":"Partogram","ar":"البارتوجرام","page":"Q156-265","count":0},{"id":"b4","no":"4","en":"MgSO4, oxytocin, DTR","ar":"كبريتات الماغنسيوم، الأوكسيتوسين، ردود الفعل العصبية","page":"Q266-395","count":0},{"id":"b5","no":"5","en":"Placental exam, auscultation, perineal care, edema, fundus massage","ar":"فحص المشيمة، التسمع، رعاية العجان، الوذمة، تدليك قاع الرحم","page":"Q396-500","count":0}],"items":[{"id":"o1-1","k":"mcq","lec":"b1","num":1,"q":"Before the first client arrives at the antenatal clinic, which equipment check must the nurse perform at the beginning of the session?","opts":["Calibrate the sphygmomanometer cuff","Prime the sonic fetal heart sound device","Check and balance the weighing scales","Pre-label the urine specimen containers"],"ans":"C","why":"الكتاب بيقول: راجعي ووازني الميزان في بداية العيادة، لأن وزن كل زيارة بيتقارن بالأساس فلو الميزان مش متوازن الوزن هيطلع غلط.","wrong":"معايرة جهاز الضغط مهمة بس مش اللي الكتاب بيحدده في بداية العيادة.","ar":"قبل أول مريضة في عيادة الحمل، إيه اللي لازم الممرضة تتأكد منه في أول الجلسة؟","flag":"","srcnote":"book p.4: check and balance the scales at the beginning of the clinic"},{"id":"o1-2","k":"mcq","lec":"b1","num":2,"q":"Which set of four trays should be prepared and verified before beginning antenatal clinic assessments?","opts":["Medication, phlebotomy, vital signs, and sterile suture trays","Medication, immunization, temperature, and treatment and dressing trays","Immunization, specimen collection, resuscitation, and dressing trays","Temperature, urinalysis, obstetric emergency, and medication trays"],"ans":"B","why":"الكتاب بيسمّيهم أربع صواني: الأدوية، التطعيمات، الحرارة، والعلاج والتضميد.","wrong":"صواني السحب والتعقيم مش موجودة في قايمة الكتاب.","ar":"أي مجموعة صواني لازم تتجهز قبل بدء تقييمات عيادة الحمل؟","flag":"","srcnote":"book p.4: medication tray, immunization kit, temperature tray, treatment and dressing tray"},{"id":"o1-3","k":"mcq","lec":"b1","num":3,"q":"A nurse is setting up the antenatal clinic environment. In addition to preparing clinical instruments, what must be arranged in the waiting area?","opts":["Private screening booths for initial history taking","Comfortable seating and available educational materials","Specimen collection cups and handwashing stations","Weighing scales and height measuring devices"],"ans":"B","why":"الكتاب: مكان انتظار مريح ومواد تعليمية متاحة.","wrong":"كبايات العينات ومحطات غسل الإيدين تبع غرفة الفحص مش الانتظار.","ar":"جانب تجهيز الأدوات، إيه اللي لازم يتظبط في منطقة الانتظار؟","flag":"","srcnote":"book p.4: waiting area comfortable, educational materials available"},{"id":"o1-4","k":"mcq","lec":"b1","num":4,"q":"After washing and drying hands thoroughly, what is the nurse's immediate next action when receiving a pregnant woman and her companion?","opts":["Greet them respectfully with kindness, introduce oneself, and offer a seat","Perform a quick check to screen for urgent danger signs","Instruct the woman to empty her bladder for a urine sample","Explain the schedule and components of regular antenatal visits"],"ans":"A","why":"الترتيب في الكتاب: غسل الإيدين، ثم الترحيب باحترام والتعريف بالنفس وإعطاء مكان للجلوس.","wrong":"الـ quick check بتيجي بعد الترحيب والشرح مش قبلهم.","ar":"بعد غسل وتجفيف الإيدين، أول حاجة تعملها الممرضة لما تستقبل الحامل ومرافقها؟","flag":"","srcnote":"book p.4 step 4: greet respectfully, introduce yourself, offer a seat"},{"id":"o1-5","k":"mcq","lec":"b1","num":5,"q":"Before beginning the antenatal history and physical examination, what should the nurse ask the client to do regarding her bladder?","opts":["Evacuate the bladder and collect a specimen of urine","Retain urine for at least one hour to aid abdominal palpation","Empty the bladder only if she reports urinary frequency","Drink two glasses of water before collecting a midstream sample"],"ans":"A","why":"الكتاب: إفراغ المثانة وجمع عينة بول، لأن المثانة الممتلئة تمنع الجس الصحيح للرحم.","wrong":"حبس البول ساعة بيضر بالجس وبتحليل البول.","ar":"قبل بدء التاريخ والفحص، الممرضة تطلب من المريضة إيه بخصوص المثانة؟","flag":"","srcnote":"book p.4 step 8: evacuate bladder and collect specimen of urine"},{"id":"o1-6","k":"mcq","lec":"b1","num":6,"q":"Why is it essential to record the pregnant woman's address and available phone number during the first antenatal visit?","opts":["To verify her eligibility for hospital-based delivery services","To cross-reference her demographic data with local census records","To calculate the distance she travels for emergency transport","To enable tracing by home visit if she misses her next appointment"],"ans":"D","why":"الكتاب بيقول صراحة: عشان يتتبعوها بزيارة منزلية لو ما جاتش في الميعاد اللي بعده.","wrong":"مش لحساب المسافة ولا لمطابقة بيانات التعداد.","ar":"ليه لازم تسجيل عنوان الحامل ورقم تليفونها في أول زيارة؟","flag":"","srcnote":"book p.5: so the woman can be traced by home visit if she fails to keep her next appointment"},{"id":"o1-7","k":"mcq","lec":"b1","num":7,"q":"How is the crowding index calculated when assessing a pregnant woman's housing conditions?","opts":["Number of rooms divided by the number of adults","Total square footage divided by the number of residents","Number of persons divided by the number of rooms","Number of children under five divided by the number of bedrooms"],"ans":"C","why":"الكتاب: عدد الأشخاص ÷ عدد الغرف.","wrong":"المقلوبة (غرف ÷ أشخاص) مش بتديك معامل التكدس.","ar":"إزاي بيتحسب معامل التكدس (crowding index)؟","flag":"","srcnote":"book p.5: crowding index = no. of persons / no. of rooms"},{"id":"o1-8","k":"mcq","lec":"b1","num":8,"q":"During a first antenatal visit, a 22-year-old primigravida mentions that her husband is her first cousin. Which personal history item does this directly address?","opts":["Consanguinity","Duration of marriage","Marital status","Family support"],"ans":"A","why":"القرابة بين الزوجين (consanguinity) بند في المعلومات الشخصية، ومهم لأنه بيزود خطر العيوب الوراثية.","wrong":"مدة الجواز والحالة الاجتماعية بنود تانية مالهاش علاقة بالقرابة.","ar":"الحامل بتقول إن جوزها ابن خالتها. ده بيدخل تحت أي بند؟","flag":"","srcnote":"book p.5: consanguinity is listed under personal information"},{"id":"o1-9","k":"mcq","lec":"b1","num":9,"q":"A pregnant woman arrives for her first antenatal visit at a primary clinic and states she previously attended a private obstetrician earlier in this pregnancy. Which personal history question is most relevant to follow up on?","opts":["Whether she has access to reliable transportation","What her family's primary sources of financial support are","Whether she has received care from another caregiver during this pregnancy","Whether she plans to deliver at a tertiary facility"],"ans":"C","why":"الكتاب: اسألي إذا كانت استلمت رعاية من مقدم رعاية تاني خلال الحمل ده.","wrong":"المواصلات والوضع المالي بنود منفصلة مش متابعة للرعاية السابقة.","ar":"الحامل كانت بتتابع مع دكتور خاص في نفس الحمل. أي سؤال أنسب للمتابعة؟","flag":"","srcnote":"book p.5: ask if she received care from another caregiver during this pregnancy"},{"id":"o1-10","k":"mcq","lec":"b1","num":10,"q":"When obtaining a woman's medical and surgical history at her first antenatal visit, what specific details must be documented if she reports a previous blood transfusion?","opts":["The blood group of the donor and the hospital name","The frequency, last date, and cause of the transfusion","Whether she experienced a febrile reaction or rash","Her hemoglobin level immediately following the transfusion"],"ans":"B","why":"الكتاب: عدد المرات، آخر تاريخ، والسبب.","wrong":"فصيلة دم المتبرع والتفاعل مهمين إكلينيكيًا بس مش اللي الكتاب بيطلبه.","ar":"لو قالت إنها خدت نقل دم قبل كده، تسجلي إيه بالتحديد؟","flag":"","srcnote":"book p.5: previous blood transfusion - frequency, last date, cause"},{"id":"o1-11","k":"mcq","lec":"b1","num":11,"q":"Why does the nurse specifically inquire about previous accidents involving injury to the pelvis during the first antenatal visit?","opts":["Prior pelvic injury is a contraindication to tetanus immunization","Pelvic fractures increase the risk of gestational diabetes","Pelvic trauma may alter pelvic dimensions and affect childbirth","Pelvic trauma predisposes the woman to urinary tract infections"],"ans":"C","why":"الإصابة بتغيّر أبعاد الحوض وممكن تأثر على الولادة. ده استنتاج، الكتاب بيسأل السؤال من غير ما يذكر السبب.","wrong":"إصابة الحوض مش مضاد استطباب للتطعيم ولا بتسبب سكر حمل.","ar":"ليه بنسأل عن حوادث إصابة الحوض؟","flag":"راجعها","srcnote":"derived: pelvic injury can alter pelvic dimensions and affect labor - the book asks the question but does not give the reason"},{"id":"o1-12","k":"mcq","lec":"b1","num":12,"q":"A nurse is taking the medical history of a pregnant woman at her booking visit. Which timeframe is specifically assessed regarding a prior diagnosis of anemia?","opts":["Within the last 6 months","Within the last 3 months","Within the last 12 months","Prior to her previous pregnancy"],"ans":"B","why":"الكتاب: أنيميا في آخر 3 شهور.","wrong":"6 أو 12 شهر أوسع من اللي مكتوب.","ar":"خلال أي فترة بتسألي عن تشخيص أنيميا سابق؟","flag":"","srcnote":"book p.5: diagnosed with anemia in the last 3 months"},{"id":"o1-13","k":"mcq","lec":"b1","num":13,"q":"When asking a pregnant woman about food or drug allergies during her first antenatal visit, what additional detail must the nurse obtain?","opts":["The exact name of the offending food or drug","The age at which the allergy first appeared","Whether any family member shares the same allergy","The laboratory test used to confirm the allergy"],"ans":"A","why":"الكتاب: اسألي (إيه اسمه؟) يعني اسم المادة اللي بتسبب الحساسية بالتحديد.","wrong":"العمر اللي ظهرت فيه الحساسية مش مطلوب في الكتاب.","ar":"لما تسأل عن حساسية أكل أو دواء، تسجلي تفصيل إضافي إيه؟","flag":"","srcnote":"book p.5: allergies from food and/or drug - what's the name"},{"id":"o1-14","k":"mcq","lec":"b1","num":14,"q":"Which immunization status is specifically asked about in the medical and surgical history at the first antenatal visit?","opts":["Influenza immunization","Hepatitis A immunization","Tetanus immunization","Pneumococcal immunization"],"ans":"C","why":"الكتاب: التطعيم ضد التيتانوس.","wrong":"الإنفلونزا والالتهاب الكبدي A والرئوي مش مذكورين.","ar":"أي تطعيم بيسألوا عنه في التاريخ المرضي؟","flag":"","srcnote":"book p.5: ask about tetanus immunization"},{"id":"o1-15","k":"mcq","lec":"b1","num":15,"q":"A pregnant woman reports having undergone a \"genital repair\" surgery two years ago. Under which section of the first-visit history should the nurse record this finding?","opts":["Menstrual and contraceptive history","Daily habits and lifestyle","Family history","Medical and surgical history"],"ans":"D","why":"الكتاب بيحط العمليات زي القيصرية و genital repair تحت التاريخ الطبي والجراحي.","wrong":"مش تاريخ دورة ولا عادات يومية ولا تاريخ عائلي.","ar":"عملية إصلاح للجهاز التناسلي (genital repair) تتسجل تحت أي بند؟","flag":"","srcnote":"book p.5: hospital stay or surgery such as C.S., genital repair - medical and surgical history"},{"id":"o1-16","k":"mcq","lec":"b1","num":16,"q":"Which chronic illnesses are included in the first-visit medical and surgical history inquiry?","opts":["Osteoarthritis and carpal tunnel syndrome only","Appendicitis, cholecystitis, and peptic ulcer only","Psoriasis, migraine, and myopia only","Tuberculosis, heart disease, kidney disease, sickle cell disease, diabetes mellitus, and goiter"],"ans":"D","why":"الكتاب: السل، أمراض القلب، الكلى، الأنيميا المنجلية، السكر، وتضخم الغدة الدرقية (goiter).","wrong":"الباقي أمراض مالهاش ذكر في القايمة.","ar":"أي أمراض مزمنة بتسألي عنها؟","flag":"","srcnote":"book p.5: T.B., heart disease, kidney disease, sickle cell disease, DM, goiter, other chronic illnesses"},{"id":"o1-17","k":"mcq","lec":"b1","num":17,"q":"Which combination of conditions is specifically included in the first-visit family history assessment?","opts":["Multiple pregnancy, congenital abnormalities, asthma, and eczema","Sickle cell trait, tuberculosis, hepatitis B, and syphilis","Preterm labor, postpartum hemorrhage, and mastitis","Thyroid disease, pelvic fracture, and anemia"],"ans":"A","why":"الكتاب: السكر، الضغط، أمراض القلب، الحمل المتعدد، العيوب الخلقية، والحساسية زي الربو والإكزيما.","wrong":"الزهري والسل والالتهاب الكبدي بيدخلوا التاريخ المرضي الشخصي مش العائلي.","ar":"أي مجموعة أمراض داخلة في التاريخ العائلي؟","flag":"","srcnote":"book p.5 family history: DM, hypertension, cardiac disease, multiple pregnancy, congenital abnormalities, allergic conditions such as asthma, eczema"},{"id":"o1-18","k":"mcq","lec":"b1","num":18,"q":"During the daily habits and lifestyle assessment, a pregnant woman states she occasionally craves and eats clay. How should the nurse interpret this inquiry?","opts":["As a routine cultural preference requiring no documentation","As an assessment of eating non-food substances such as dirt or clay","As a symptom of acute gastrointestinal infection","As an indicator of excessive caffeine intake"],"ans":"B","why":"ده بيكا (pica): أكل مواد غير غذائية زي التراب والطين، والكتاب بيسأل عنها في العادات اليومية.","wrong":"مش علامة عدوى معوية ولا زيادة كافيين.","ar":"الحامل بتقول إنها بتشتهي وتأكل طين. ده بيدخل تحت إيه؟","flag":"","srcnote":"book p.6: ask if she eats any non-food substances such as dirt or clay"},{"id":"o1-19","k":"mcq","lec":"b1","num":19,"q":"Which set of exposures is assessed under pregnancy hazards in the daily habits and lifestyle history?","opts":["Cold weather, high altitude, swimming, and air travel","Prolonged standing, loud noise, pet dander, and fluorescent lighting","Caffeine, tobacco, drug use, over-the-counter medications, toxins, and violence","Herbal teas, spicy foods, artificial sweeteners, and hair dyes"],"ans":"C","why":"الكتاب: الكافيين، التبغ، تعاطي المخدرات، الأدوية بدون وصفة، المواد السامة، والعنف.","wrong":"الطقس والسفر والحيوانات مش في القايمة.","ar":"أي مجموعة تعرضات بتتقيّم تحت مخاطر الحمل؟","flag":"","srcnote":"book p.6: pregnancy hazards - caffeine, tobacco, drug use, harmful substances, violence, OTC medication, toxins"},{"id":"o1-20","k":"mcq","lec":"b1","num":20,"q":"Why does the nurse ask who the pregnant woman lives with and who the decision maker is in the household during the first visit?","opts":["To understand household dynamics and who influences health care decisions","To determine who will sign consent for emergency cesarean section","To verify the crowding index calculation for the home","To identify who will pay for laboratory investigations"],"ans":"A","why":"عشان نفهم ديناميكية البيت ومين بيأثر على قرارات الرعاية الصحية.","wrong":"مش لتوقيع الموافقة ولا لحساب التكدس.","ar":"ليه بنسأل مين عايشة معاه ومين صاحب القرار في البيت؟","flag":"","srcnote":"book p.6: ask who she lives with and who is the decision maker"},{"id":"o1-21","k":"mcq","lec":"b1","num":21,"q":"A woman at her first antenatal visit reports three previous pregnancies: one spontaneous abortion, one vaginal birth, and one cesarean section. Which obstetrical history detail must be recorded regarding the abortion?","opts":["The blood group of the fetus","The contraceptive used afterward","The name of the attending surgeon","The date of the last abortion"],"ans":"D","why":"الكتاب: تاريخ آخر إجهاض.","wrong":"فصيلة دم الجنين واسم الجراح مش مطلوبين.","ar":"أي تفصيل عن الإجهاض لازم يتسجل؟","flag":"","srcnote":"book p.6: details of previous pregnancies include the date of the last abortion"},{"id":"o1-22","k":"mcq","lec":"b1","num":22,"q":"A multigravida reports that her second child was stillborn. What specific clarification should the nurse obtain regarding neonatal survival in her obstetrical history?","opts":["Whether the baby was delivered at home or in a hospital","Whether stillborn babies died before 1 month of age","Whether an autopsy was performed on the newborn","Whether the baby had a visible congenital anomaly"],"ans":"B","why":"الكتاب: هل الأطفال اللي اتولدوا ميتين ماتوا قبل عمر شهر.","wrong":"التشريح والتشوهات مش ضمن البند ده.","ar":"طفل اتولد ميت: تسألي عن إيه بالتحديد؟","flag":"","srcnote":"book p.6: whether stillborn babies died before 1 month of age"},{"id":"o1-23","k":"mcq","lec":"b1","num":23,"q":"Which complication of a previous childbirth is specifically asked about under modes of delivery and childbirth problems?","opts":["Prolonged latent phase of labor","Need for episiotomy anesthesia","Tear through the sphincter and/or rectum","Retention of placental membranes"],"ans":"C","why":"الكتاب: تمزق في العضلة العاصرة و/أو المستقيم.","wrong":"التمزق ده هو المذكور، مش فترة المخاض الطويلة ولا احتباس المشيمة.","ar":"أي مضاعفة للولادة السابقة بتتسأل تحت مشاكل الولادة؟","flag":"","srcnote":"book p.6: problems of previous childbirth - tear through sphincter and/or rectum"},{"id":"o1-24","k":"mcq","lec":"b1","num":24,"q":"A woman states she experienced severe bleeding after her last delivery. Under which part of the obstetrical history should the nurse document postpartum hemorrhage (PPH)?","opts":["Details of previous pregnancies","Details of previous childbirth","Present pregnancy symptoms","Details of previous postpartum"],"ans":"D","why":"الكتاب: PPH من مضاعفات فترة ما بعد الولادة (previous postpartum).","wrong":"مش تفاصيل الحمل السابق ولا الولادة نفسها.","ar":"نزيف شديد بعد آخر ولادة يتسجل تحت أي بند؟","flag":"","srcnote":"book p.6: PPH is a complication of previous postpartum"},{"id":"o1-25","k":"mcq","lec":"b1","num":25,"q":"When documenting previous postpartum breastfeeding history at the first antenatal visit, what details should the nurse record if the woman has breastfed?","opts":["Whether she breastfed, for how long, and any problems such as cracked nipple or mastitis","Only the brand of infant formula used after weaning","The exact volume of breast milk expressed per day","The date of her first postpartum menstrual period"],"ans":"A","why":"الكتاب: هل أرضعت، لمدة قد إيه، وهل كان فيه مشاكل زي تشقق الحلمة أو التهاب الثدي.","wrong":"ماركة اللبن الصناعي والكمية بالمل مش مطلوبين.","ar":"لو قالت إنها أرضعت قبل كده، تسجلي إيه؟","flag":"","srcnote":"book p.6: ask if she has breastfed, for how long, and any problems such as cracked nipple, mastitis"},{"id":"o1-26","k":"mcq","lec":"b1","num":26,"q":"A pregnant woman is unsure of her expected date of delivery (EDD). Which information obtained during the menstrual history is used to calculate the EDD?","opts":["The last day of her last menstrual period","The date she first noticed fetal movement","The first day of her last menstrual period (LMP)","The date of her positive urine pregnancy test"],"ans":"C","why":"الكتاب: من أول يوم في آخر دورة شهرية (LMP).","wrong":"آخر يوم في الدورة أو أول حركة أو تاريخ تحليل الحمل مش أساس الحساب.","ar":"إزاي تحسبي تاريخ الولادة المتوقع (EDD)؟","flag":"","srcnote":"book p.6: first day of last menstrual period (LMP) to calculate EDD"},{"id":"o1-27","k":"mcq","lec":"b1","num":27,"q":"In addition to asking about past family planning use, what forward-looking contraceptive questions should the nurse ask at the first antenatal visit?","opts":["Whether her partner approves of permanent sterilization","Whether she experienced side effects from emergency contraception","How many more children she plans to have and which family planning method she plans to use after birth","Which clinic she will attend for postpartum intrauterine device insertion"],"ans":"C","why":"الكتاب: كام طفل كمان ناوية تخلفي، وأي وسيلة تنظيم ناوية تستخدميها بعد الولادة.","wrong":"موافقة الزوج على الربط وأعراض وسيلة الطوارئ مش البند ده.","ar":"بخصوص تنظيم الأسرة، إيه السؤال اللي بيبص للمستقبل؟","flag":"","srcnote":"book p.6-7: how many more children she plans to have and which family planning method she plans to use after birth"},{"id":"o1-28","k":"mcq","lec":"b1","num":28,"q":"When assessing fetal movement during the first visit for a woman in her second trimester, which two time-specific questions must the nurse ask?","opts":["Whether movements are stronger at night and how many kicks occur per hour","When the baby first moved and whether she has felt it move in the last day","Whether movements are painful and which side of the abdomen they occur on","Whether her partner has felt the movements and when they started this week"],"ans":"B","why":"الكتاب: إمتى حسّت بالحركة أول مرة، وهل حسّت بيها في آخر يوم.","wrong":"قوة الحركة وعددها في الساعة تفاصيل زيادة مش مطلوبة.","ar":"تقييم حركة الجنين: أي سؤالين بالتحديد؟","flag":"","srcnote":"book p.7: when the baby first moved and whether she has felt it move in the last day"},{"id":"o1-29","k":"mcq","lec":"b1","num":29,"q":"Which psychosocial aspect is assessed under the \"Present Pregnancy\" section of the first antenatal visit?","opts":["The woman's employment stability and housing crowding index","The woman's feelings and her partner's or family's feelings about this pregnancy","Whether the woman has experienced domestic violence in childhood","Whether the woman prefers a male or female newborn"],"ans":"B","why":"الكتاب: إحساس الحامل، وإحساس الزوج أو الأسرة تجاه الحمل.","wrong":"السكن والعمل بيتسجلوا في المعلومات الشخصية.","ar":"أي جانب نفسي اجتماعي بيتقيّم في بند الحمل الحالي؟","flag":"","srcnote":"book p.7: her feelings and her partner's or family's feelings about this pregnancy"},{"id":"o1-30","k":"mcq","lec":"b1","num":30,"q":"A woman returns for her second antenatal visit at 24 weeks' gestation. Which category of history questions must be repeated at every antenatal visit?","opts":["Menstrual and contraceptive history","Family history of congenital abnormalities","Childhood immunization and menarche history","Questions about her present pregnancy"],"ans":"D","why":"الكتاب: أسئلة الحمل الحالي بتتسأل في كل زيارة عناية بالحمل.","wrong":"تاريخ الدورة والتاريخ العائلي بيتسجلوا في أول زيارة.","ar":"أي مجموعة أسئلة لازم تتكرر في كل زيارة؟","flag":"","srcnote":"book p.7: questions about her present pregnancy should be asked at every ANC visit"},{"id":"o1-31","k":"mcq","lec":"b1","num":31,"q":"During a return antenatal visit, a woman mentions she visited an urgent care clinic last week for a urinary complaint. What three details must the nurse ask about this outside care?","opts":["The clinic address, the fee paid, and the waiting time","Whether she informed her family and whether she missed work","Whether she brought a referral letter, her blood pressure reading, and the doctor's phone number","Who provided the care, what care was provided, and what the outcome was"],"ans":"D","why":"الكتاب: مين اللي قدم الرعاية، إيه الرعاية اللي اتقدمت، وإيه النتيجة.","wrong":"العنوان والمصاريف مش اللي بيحدد استمرارية الرعاية.","ar":"الحامل قالت إنها راحت عيادة تانية الأسبوع اللي فات. تسألي عن إيه؟","flag":"","srcnote":"book p.7: who provided the care, what care was provided, and the outcome"},{"id":"o1-32","k":"mcq","lec":"b1","num":32,"q":"Which interim history question verifies treatment adherence at a return antenatal visit?","opts":["Whether her partner attended her first antenatal visit","Whether she still remembers the crowding index of her home","Whether she plans to change her occupation before delivery","Whether she has taken prescribed drugs/medications and followed the advice/recommendations provided at her last visit"],"ans":"D","why":"الكتاب: هل خدت الأدوية الموصوفة واتبعت النصائح اللي اتقالت في آخر زيارة.","wrong":"حضور الزوج أو تغيير الشغل مش بند التزام.","ar":"أي سؤال بيتأكد من الالتزام بالعلاج في زيارة المتابعة؟","flag":"","srcnote":"book p.7: taken drugs/medication prescribed and followed the advice given at the last visit"},{"id":"o1-33","k":"mcq","lec":"b1","num":33,"q":"A woman returns for her third antenatal visit and reports nausea and dizziness after starting the iron/folate tablets prescribed at her previous visit. Which interim history item addresses this?","opts":["Changes in personal information since the last visit","Exposure to toxins or chemical substances at work","Reaction to or side effects from immunizations or drugs given at the last visit","Symptoms of previous pregnancies"],"ans":"C","why":"الكتاب: أي تفاعل أو أعراض جانبية من التطعيمات أو الأدوية اللي اتقدمت في آخر زيارة.","wrong":"تغيير البيانات الشخصية والتعرض للسوائم بنود تانية.","ar":"دوخة وغثيان بعد أقراص الحديد والفوليك: أي بند بيتكلم عن ده؟","flag":"","srcnote":"book p.7: reaction to or side effects from immunizations or drugs given at the last visit"},{"id":"o1-34","k":"mcq","lec":"b1","num":34,"q":"A nurse is preparing the antenatal examination room. Why must the furniture be arranged thoughtfully before clients arrive?","opts":["To allow multiple clients to be examined simultaneously","To keep the weighing scale hidden from the waiting area","To maximize space for storing immunization kits on the floor","To ensure convenience for staff work and comfort for the client"],"ans":"D","why":"الكتاب: الأثاث مرتب بشكل مريح لشغل الطاقم ومريح للعميلة.","wrong":"مش عشان كذا مريضة في نفس الوقت ولا لتخزين الصواني.","ar":"ليه ترتيب الأثاث في غرفة الفحص مهم؟","flag":"","srcnote":"book p.4: furniture arranged conveniently for the work of all staff and comfortable for the client"},{"id":"o1-35","k":"mcq","lec":"b1","num":35,"q":"While greeting a pregnant woman at her first visit, the nurse notices she looks anxious and hesitant to speak. Which communication step should the nurse prioritize?","opts":["Immediately proceed to urine testing to save time","Explain what will be done, encourage her to ask questions, and listen attentively","Ask her companion to wait outside before taking any history","Hand her a printed poster and begin measuring her blood pressure"],"ans":"B","why":"الكتاب: اشرحي لها اللي هيتعمل، شجعيها تسأل، واسمعيها.","wrong":"الاستعجال على تحليل البول أو طرد المرافق بيزود قلقها.","ar":"مريضة قلقانة ومترددة: تعملي إيه؟","flag":"","srcnote":"book p.4 step 5: tell the woman what you are going to do, encourage her to ask questions, and listen to what she has to say"},{"id":"o1-36","k":"mcq","lec":"b1","num":36,"q":"A pregnant woman arrives for her booking visit at 14 weeks' gestation. After greeting her and explaining regular antenatal visits, what should the nurse verify before starting the detailed history?","opts":["That her hemoglobin test has already been completed","That her partner has signed the antenatal record","That she has already completed an ultrasound scan","That the woman has undergone a quick check, performing it if not done"],"ans":"D","why":"الكتاب: تأكدي إنها عملت الـ quick check، ولو ما عملتوش اعمليه.","wrong":"السونار وتحليل الهيموجلوبين مش شرط قبل التاريخ.","ar":"قبل التاريخ المفصل، تتأكدي من إيه؟","flag":"","srcnote":"book p.4 step 7: confirm that the woman has undergone quick check, perform it if not done"},{"id":"o1-37","k":"mcq","lec":"b1","num":37,"q":"During a first antenatal visit, a woman reports she lives in a two-room apartment with her husband, four children, and two parents (8 people total). What is her crowding index, and where is it documented?","opts":["0.25; recorded under daily habits and lifestyle","8; recorded under obstetrical history","6; recorded under family history","4; recorded under personal information (housing condition)"],"ans":"D","why":"8 ÷ 2 = 4، والكتاب بيحط ظروف السكن ومعامل التكدس في المعلومات الشخصية.","wrong":"0.25 مقلوبة، و6 و8 حسابات غلط.","ar":"8 أفراد في شقتين: معامل التكدس كام ويتسجل فين؟","flag":"","srcnote":"book p.5: crowding index = persons/rooms = 8/2 = 4, recorded under personal information (housing condition)"},{"id":"o1-38","k":"mcq","lec":"b1","num":38,"q":"A woman at her first antenatal visit states she works 10 hours daily carrying heavy water containers and walks 4 kilometers to the market. Which history section captures this risk factor?","opts":["Daily habits and lifestyle","Medical and surgical history","Obstetrical history","Interim history"],"ans":"A","why":"الكتاب: العادات اليومية ونمط الحياة: المشي مسافات طويلة، شيل أحمال، عمل بدني شاق.","wrong":"مش تاريخ مرضي ولا تاريخ توليد.","ar":"شيلة أوزان ومشي مسافات طويلة تدخل تحت إيه؟","flag":"","srcnote":"book p.6: daily habits - walks long distances, carries heavy loads, heavy physical labor"},{"id":"o1-39","k":"mcq","lec":"b1","num":39,"q":"During the first-visit obstetrical history, a woman reports having had convulsions during her second pregnancy. Why is this specific detail important to document?","opts":["It indicates a history of allergy to antenatal medications","It determines the date of her last menstrual period","It identifies a serious complication from a previous pregnancy","It confirms whether she used a family planning method"],"ans":"C","why":"الكتاب: مشاكل كل حمل زي وجود تشنجات (convulsion) خلال الحمل، وده مضاعفة خطيرة.","wrong":"مالهاش علاقة بحساب تاريخ الدورة ولا بوسيلة تنظيم.","ar":"تشنجات في حمل سابق: ليه مهمة؟","flag":"","srcnote":"book p.6: problems of each pregnancy such as the presence of convulsion during pregnancy"},{"id":"o1-40","k":"mcq","lec":"b1","num":40,"q":"A multigravida reports that her first baby weighed 2,100 g at birth and was born at 35 weeks. Which terms from the obstetrical history checklist apply to this newborn?","opts":["Term and macrosomic","Stillborn and congenital anomaly","Preterm and low birth weight (LBW)","Post-term and normal weight"],"ans":"C","why":"الكتاب: قبل الميعاد (preterm) ووزن ولادة منخفض (LBW).","wrong":"مش مكتمل ولا ماكروسومي.","ar":"طفل 2100 جرام في الأسبوع 35 يتوصف بإيه؟","flag":"","srcnote":"book p.6: previous childbirth - preterm, LBW"},{"id":"o1-41","k":"mcq","lec":"b1","num":41,"q":"During her first antenatal visit, a woman states she previously used oral contraceptive pills for two years and stopped them because she disliked daily dosing. Which aspect of the menstrual and contraceptive history does this fulfill?","opts":["Previous family planning method used and whether she liked it","Age of menarche and menstrual interval","Postpartum contraceptive complications","Expected date of delivery calculation"],"ans":"A","why":"الكتاب: وسيلة تنظيم الأسرة اللي استخدمتها قبل كده، وأي وسيلة، وهل عجبتها.","wrong":"مش حساب EDD ولا سن البلوغ.","ar":"استخدمت حبوب منع حمل وسابتها لأنها ما حبتش الجرعة اليومية. ده بيغطي إيه؟","flag":"","srcnote":"book p.6: family planning method used before, which method, and whether she liked it"},{"id":"o1-42","k":"mcq","lec":"b1","num":42,"q":"A woman at her return antenatal visit reports that her husband recently lost his job and she has reduced her daily meals to one meal per day. Which two interim history areas are directly affected?","opts":["Menstrual history and previous childbirth problems","Family history of congenital abnormalities and tetanus immunization","Medical/obstetric/social problems and changes in daily habits/dietary intake","Previous blood transfusion and pelvic injury"],"ans":"C","why":"الكتاب: مشاكل طبية/توليدية/اجتماعية، وتغيّر العادات اليومية والمدخول الغذائي.","wrong":"تاريخ الدورة والتاريخ العائلي مالهمش علاقة.","ar":"الزوج فقد شغله وهي بتأكل مرة واحدة في اليوم. أي بندين اتأثروا؟","flag":"","srcnote":"book p.7: medical, obstetric, social or personal problems, and changes in daily habits/dietary intake"},{"id":"o1-43","k":"mcq","lec":"b1","num":43,"q":"Which item is NOT required in the physical equipment checklist when preparing the antenatal client care area?","opts":["Vaginal speculum and cervical cyto-brush","Pinard fetoscope or sonic fetal heart sound device","Sphygmomanometer, stethoscope, and tape measure","Tongue depressor and thermometer"],"ans":"A","why":"قايمة الكتاب فيها السماعة، الإضاءة، الترمومتر، جهاز الضغط، خافض اللسان، الميزان، شريط القياس، السماعة الجنينية، الجوانتي، ومكان تحليل البول. مفيش منظار مهبلي ولا فرشاة مسحة.","wrong":"المنظار والفرشاة بيستخدموا في مسحة عنق الرحم، وهي بند بره المنهج.","ar":"أي بند مش مطلوب في تجهيز أدوات عيادة الحمل؟","flag":"","srcnote":"book p.4 equipment list has no vaginal speculum or cyto-brush - those belong to the cervical smear procedure"},{"id":"o1-44","k":"mcq","lec":"b1","num":44,"q":"Why should the nurse ask a pregnant woman at her first visit if she has access to reliable transportation?","opts":["To assess her ability to reach the clinic for routine visits and emergencies","To determine her household crowding index","To calculate her expected date of delivery","To decide whether she needs a tetanus immunization"],"ans":"A","why":"الكتاب: عشان نحدد قدرتها على الوصول للعيادة في المتابعة والحالات الطارئة.","wrong":"مالهاش علاقة بالتكدس ولا بحساب EDD.","ar":"ليه بنسأل عن توفر مواصلات موثوقة؟","flag":"","srcnote":"book p.5: ask if she has access to reliable transportation"},{"id":"o1-45","k":"mcq","lec":"b1","num":45,"q":"A pregnant woman mentions she takes an herbal painkiller bought at a local market whenever she has backache. Under which daily habits and lifestyle category should this be explored?","opts":["Non-food substance intake (pica)","Over-the-counter medication and potentially harmful substances","Household decision-making","Sleep and rest patterns"],"ans":"B","why":"الكتاب: الأدوية اللي بتتاخد من غير وصفة (OTC) والمواد اللي ممكن تضر.","wrong":"مش بيكا لأن ده دواء مش مادة غير غذائية.","ar":"مسكن أعشاب من السوق: يتسجل تحت إيه؟","flag":"","srcnote":"book p.6: over-the-counter medication and other potentially harmful substances"},{"id":"o1-46","k":"mcq","lec":"b1","num":46,"q":"Which set of menstrual parameters is documented during the first-visit menstrual and contraceptive history?","opts":["Age of menarche, duration of menstrual flow, interval of menstruation, amount of menstruation, and any menstrual problems","Only the date of the woman's first pregnancy","Only whether she uses iron/folate tablets","Only the duration of postpartum lochia"],"ans":"A","why":"الكتاب: سن أول دورة، مدة النزول، الفاصل بين الدورات، الكمية، وأي مشاكل.","wrong":"تاريخ أول حمل أو مدة النفاس مش بنود الدورة.","ar":"أي معايير للدورة الشهرية بتتسجل؟","flag":"","srcnote":"book p.6: age of menarche, duration of menstrual flow, interval of menstruation, amount, menstrual problems"},{"id":"o1-47","k":"mcq","lec":"b1","num":47,"q":"At a return visit, a pregnant woman says she moved to a new neighborhood last week and changed her phone number. Which interim history step ensures she will not be lost to follow-up?","opts":["Recalculating her expected date of delivery from her LMP","Asking if any of her personal information has changed since the last visit","Reviewing her previous postpartum breastfeeding history","Asking about her age of menarche"],"ans":"B","why":"الكتاب: اسألي إذا كان فيه أي بيانات شخصية اتغيرت من آخر زيارة.","wrong":"إعادة حساب EDD مش بيحدّث بيانات الاتصال.","ar":"اتنقلت لحي جديد وغيّرت رقمها: أي خطوة بتمنع فقدان المتابعة؟","flag":"","srcnote":"book p.7: ask if any of her personal information has changed since the last visit"},{"id":"o1-48","k":"mcq","lec":"b1","num":48,"q":"A pregnant woman at 20 weeks' gestation states at her first visit that she has not yet felt any fetal movement. What is the most appropriate next step in the present pregnancy history?","opts":["Proceed to ask about her feelings and her partner's or family's feelings about the pregnancy","Immediately refer her for emergency cesarean section","Skip the rest of the history and begin the general physical examination","Document that she has a history of stillbirth"],"ans":"A","why":"الكتاب بيرتّب أسئلة الحمل الحالي، وبعد السؤال عن الحركة بيجي السؤال عن إحساسها وإحساس الأسرة. مفيش في الكتاب حكم لحالة عدم الإحساس بالحركة في الأسبوع 20، فالاختيار ده استنتاج.","wrong":"القيصرية الطارئة مالهاش مبرر، وتخطي باقي التاريخ غلط.","ar":"في الأسبوع 20 ولسه ما حسّتش بحركة الجنين: الخطوة الأنسب؟","flag":"راجعها","srcnote":"book p.7 lists the present-pregnancy questions in order; it does not say what to do when quickening is not yet felt, so this key is reasoned, not stated in the book"},{"id":"o1-49","k":"mcq","lec":"b1","num":49,"q":"When preparing for antenatal clinic sessions, why does the nurse ensure that visual displays, posters, and educational materials are arranged in the clinic and waiting area?","opts":["To support client health education and comfort while waiting","To replace the need for verbal explanations during the consultation","To verify the client's literacy level before history taking","To fulfill laboratory quality-control requirements"],"ans":"A","why":"الكتاب: عشان تدعم تثقيف المريضة وراحتها وهي مستنية.","wrong":"مش بديل عن الشرح الكلامي ولا لقياس مستوى القراءة.","ar":"ليه ترتيب البوسترات والمواد التعليمية في العيادة والانتظار؟","flag":"","srcnote":"book p.4: ensure visual displays and posters are arranged, and that the waiting area is comfortable with educational materials"},{"id":"o1-50","k":"mcq","lec":"b1","num":50,"q":"A nurse is conducting a return antenatal visit for a woman at 30 weeks' gestation. Which combination of questions best reflects a complete interim history?","opts":["Asking about menarche, childhood illnesses, and family allergies","Asking about previous abortions, crowding index, and reliable transportation","Asking only if she has felt fetal movements in the last day and measuring her height","Asking about problems since the last visit, outside care received, lifestyle changes, medication adherence, and drug/immunization side effects"],"ans":"D","why":"الكتاب: مشاكل من آخر زيارة، رعاية من مقدم تاني، تغير نمط الحياة، الالتزام بالعلاج، والأعراض الجانبية للأدوية والتطعيمات.","wrong":"أسئلة سن البلوغ والأمراض الطفولية بتتسأل في أول زيارة بس.","ar":"أي مجموعة أسئلة بتكوّن تاريخ ما بين الزيارات كامل؟","flag":"","srcnote":"book p.7 interim history: problems since the last visit, outside care, lifestyle changes, medication adherence, side effects"}]};
+const LEC = {}; DATA.lectures.forEach(l => LEC[l.id] = l);
+const BY = {}; DATA.items.forEach(i => (BY[i.lec] = BY[i.lec] || []).push(i));
+const KINDNAME = {mcq:'Multiple choice', tf:'True / false', ord:'Ordering', mat:'Matching', essay:'Essay'};
+const LS = 'amour.ob.v1';
+
+let S = {screen:'home', mode:null, lec:null, queue:[], idx:0, picks:{}, reveal:false, startedAt:0, endsAt:0, done:false};
+let settings = {theme:'light', sound:true};
+
+function save(){ try{ localStorage.setItem(LS, JSON.stringify({S, settings, scores: scores()})); }catch(e){} savePos(); }
+function scores(){ try{ return JSON.parse(localStorage.getItem(LS+'.scores')||'{}'); }catch(e){ return {}; } }
+function setScore(k,v){ try{ const s=scores(); if(!s[k]||v>s[k]) { s[k]=v; localStorage.setItem(LS+'.scores', JSON.stringify(s)); } }catch(e){} }
+
+/* ---- best score and where he stopped, per lecture ---- */
+const LSB = LS + '.best', LSP = LS + '.pos';
+function bestAll(){ try{ return JSON.parse(localStorage.getItem(LSB)||'{}')||{}; }catch(e){ return {}; } }
+function bestOf(lec){ return bestAll()[lec]||0; }
+function setBest(lec,pct){ try{ const b=bestAll(); if(!b[lec]||pct>b[lec]){ b[lec]=pct; localStorage.setItem(LSB, JSON.stringify(b)); } }catch(e){} }
+function posAll(){ try{ return JSON.parse(localStorage.getItem(LSP)||'{}')||{}; }catch(e){ return {}; } }
+function posOf(lec){ return posAll()[lec]||null; }
+function setPos(o){ try{ const p=posAll(); p[o.lec]=o; localStorage.setItem(LSP, JSON.stringify(p)); }catch(e){} }
+function clearPos(lec){ try{ const p=posAll(); if(p[lec]){ delete p[lec]; localStorage.setItem(LSP, JSON.stringify(p)); } }catch(e){} }
+function savePos(){
+  if(!S || S.screen!=='quiz' || S.done || !S.lec || !S.queue || !S.queue.length) return;
+  if(S.mode==='review') return;
+  setPos({lec:S.lec, mode:S.mode, idx:S.idx, n:S.queue.length, queue:S.queue, picks:S.picks, perm:S.perm,
+          left:(S.mode==='exam'? Math.max(0, S.endsAt-Date.now()) : 0), ts:Date.now()});
+}
+
+/* ---- per-question wrong record, per lecture ---- */
+const AYAT = [{"t": "﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾", "c": "سورة طه · الآية ١١٤"}, {"t": "﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾", "c": "سورة المجادلة · الآية ١١"}, {"t": "﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۞ إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾", "c": "سورة الشرح · الآيتان ٥-٦"}, {"t": "﴿وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ۞ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ﴾", "c": "سورة الطلاق · الآيتان ٢-٣"}];
+const LSW = LS + '.wrong';
+function wrongAll(){ try{ return JSON.parse(localStorage.getItem(LSW)||'{}') || {}; }catch(e){ return {}; } }
+function markWrong(it, isWrong){
+  if(!it || it.k==='essay') return;
+  const w = wrongAll();
+  const set = w[it.lec] || (w[it.lec] = {});
+  if(isWrong) set[it.id] = 1; else delete set[it.id];
+  if(!Object.keys(set).length) delete w[it.lec];
+  try{ localStorage.setItem(LSW, JSON.stringify(w)); }catch(e){}
+}
+function isRight(it, p){
+  if(!it) return false;
+  if(it.k==='mcq'||it.k==='tf') return p===it.ans;
+  if(it.k==='ord') return Array.isArray(p) && p.length===it.steps.length && p.join(',')===it.ans.map(n=>n-1).join(',');
+  if(it.k==='mat') return !!p && Object.keys(p).length===it.colA.length && it.ans.every((a,i)=>p[i]===a);
+  return true;
+}
+function wrongIds(lec){
+  const w = wrongAll();
+  const keys = lec==='all' ? Object.keys(w).reduce((a,k)=>a.concat(Object.keys(w[k]||{})),[]) : Object.keys(w[lec]||{});
+  const set = new Set(keys);
+  return DATA.items.filter(i=>set.has(i.id) && i.k!=='essay' && (lec==='all'||i.lec===lec)).map(i=>i.id);
+}
+function wrongCount(lec){ return wrongIds(lec).length; }
+function origNo(it){ return (BY[it.lec]||[]).findIndex(x=>x.id===it.id)+1; }
+function load(){ try{ const raw=JSON.parse(localStorage.getItem(LS)||'null'); if(!raw) return; if(raw.settings){ settings=Object.assign(settings,raw.settings); } if(raw.S && !raw.S.done && raw.S.screen==='quiz' && raw.S.queue.length){ window.__saved = raw.S; } }catch(e){} }
+
+function el(id){ return document.getElementById(id); }
+function show(name){ S.screen=name; ['home','quiz','result'].forEach(n=>el('screen-'+n).classList.toggle('hidden', n!==name)); window.scrollTo(0,0); }
+function toast(msg){ const t=el('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1800); }
+function beep(ok){
+  if(!settings.sound) return;
+  try{
+    const ctx = beep.ctx || (beep.ctx = new (window.AudioContext||window.webkitAudioContext)());
+    const o=ctx.createOscillator(), g=ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.type='sine'; o.frequency.value = ok?660:220; g.gain.value=.06;
+    o.start(); o.stop(ctx.currentTime + (ok?.12:.2));
+  }catch(e){}
+}
+
+function pageLabel(p){
+  const t = String(p).trim();
+  if(t.startsWith('قبل صفحة')) return 'before p. ' + t.replace('قبل صفحة','').trim();
+  return 'pp. ' + t;
+}
+
+function renderHome(){
+  const list = el('lecList'); list.innerHTML='';
+  DATA.lectures.forEach(l=>{
+    if(!l.count){
+      const w2=document.createElement('div'); w2.className='lecwrap';
+      const d=document.createElement('div'); d.className='lec'; d.style.opacity='.55'; d.style.cursor='default';
+      d.innerHTML = `<span class="no">${l.no||'·'}</span><span class="t"><b>${l.en}</b><small dir="rtl">${l.ar}</small></span>`+
+        `<span class="best" dir="rtl">قيد الإنشاء</span>`;
+      w2.appendChild(d); list.appendChild(w2);
+      return;
+    }
+    const wrap=document.createElement('div'); wrap.className='lecwrap';
+    const b=document.createElement('button'); b.className='lec'; b.dataset.lec=l.id;
+    const bp = bestOf(l.id);
+    b.innerHTML = `<span class="no">${l.no||'·'}</span><span class="t"><b>${l.en}</b><small dir="rtl">${l.ar}</small></span>`+
+      (l.page?`<span class="pg">${pageLabel(l.page)}</span>`:'')+
+      (bp?`<span class="best" dir="rtl">أفضل ${bp}%</span>`:'')+`<span class="c">${l.count}</span>`;
+    b.onclick = ()=> openLecture(activeMode, l.id);
+    wrap.appendChild(b);
+    const wc = wrongCount(l.id);
+    if(wc){
+      const rb=document.createElement('button'); rb.className='lecRetry'; rb.dataset.retry=l.id;
+      rb.title='حل الأسئلة اللي غلطت فيها في المحاضرة دي';
+      rb.innerHTML = `<span class="n">${wc}</span><span dir="rtl">غلط</span>`;
+      rb.onclick = ()=>{ start('retry', l.id); };
+      wrap.appendChild(rb);
+    }
+    list.appendChild(wrap);
+  });
+  const all=document.createElement('button'); all.className='lec'; all.dataset.lec='all';
+  const bpa = bestOf('all');
+  all.innerHTML = `<span class="no">Σ</span><span class="t"><b>All lectures</b><small>the whole bank, in book order</small></span>`+
+    (bpa?`<span class="best" dir="rtl">أفضل ${bpa}%</span>`:'')+`<span class="c">${DATA.items.length}</span>`;
+  all.onclick = ()=> openLecture(activeMode, 'all');
+  list.appendChild(all);
+}
+let activeMode='study';
+document.querySelectorAll('.mode').forEach(b=>{
+  b.onclick = ()=>{ activeMode=b.dataset.mode; document.querySelectorAll('.mode').forEach(x=>x.style.borderColor=''); b.style.borderColor='var(--brand)'; if(activeMode==='review'){ start('review','all'); } else { toast('Now pick a lecture'); } };
+});
+
+function queueFor(mode, lec){
+  let items = lec==='all' ? DATA.items.slice() : (BY[lec]||[]).slice();
+  if(mode==='review') items = DATA.items.filter(i=>i.flag||i.gap);
+  if(mode==='retry'){ const ids=wrongIds(lec); items = ids.map(id=>DATA.items.find(i=>i.id===id)).filter(Boolean); }
+  if(mode==='ordering') items = items.filter(i=>i.k==='ord');
+  if(mode!=='exam' && mode!=='review') items = items.filter(i=>i.k!=='essay' || mode==='reveal');
+  return items;
+}
+
+function start(mode, lec){
+  const q = queueFor(mode, lec);
+  if(!q.length){ toast(mode==='retry' ? 'مفيش أسئلة غلطت فيها هنا — كل حاجة صح' : 'Nothing in this lecture for that mode'); return; }
+  S = {screen:'quiz', mode, lec, queue:q.map(i=>i.id), idx:0, picks:{}, perm:{}, reveal:(mode==='reveal'), startedAt:Date.now(), endsAt:(mode==='exam'? Date.now()+ (S.examMinutes||30)*60000 : 0), done:false};
+  show('quiz');
+  el('timer').classList.toggle('hidden', mode!=='exam');
+  el('btnAr').setAttribute('aria-pressed','false');
+  renderQ();
+  if(mode==='exam') startTimer();
+  save();
+}
+
+function openLecture(mode, lec){
+  const p = posOf(lec);
+  if(p && p.queue && p.queue.length && p.idx < p.queue.length){ showResumePrompt(mode, p); return; }
+  start(mode, lec);
+}
+let pendResume = null;
+function showResumePrompt(mode, p){
+  pendResume = {mode, p};
+  const name = (LEC[p.lec] && LEC[p.lec].ar) || 'كل المحاضرات';
+  el('resumeSub').textContent = name + ' · وقفت عند سؤال ' + (p.idx+1) + ' من ' + p.n + ' · ' + p.mode;
+  el('resumeModal').classList.remove('hidden');
+}
+function resumeRound(p){
+  if(!p || !p.queue || !p.queue.length) return;
+  const idx = Math.min(Math.max(0, p.idx), p.queue.length-1);
+  S = {screen:'quiz', mode:p.mode, lec:p.lec, queue:p.queue.slice(), idx, picks:Object.assign({}, p.picks||{}),
+      perm:Object.assign({}, p.perm||{}), reveal:(p.mode==='reveal'), startedAt:Date.now(),
+      endsAt:(p.mode==='exam'? Date.now()+(p.left||0) : 0), done:false};
+  show('quiz');
+  el('timer').classList.toggle('hidden', p.mode!=='exam');
+  el('btnAr').setAttribute('aria-pressed','false');
+  renderQ();
+  if(p.mode==='exam') startTimer();
+  save();
+}
+
+let timerH=null;
+function startTimer(){
+  clearInterval(timerH);
+  const tick=()=>{
+    const left = Math.max(0, S.endsAt - Date.now());
+    const m = Math.floor(left/60000), s = Math.floor(left%60000/1000);
+    const t = el('timer');
+    t.textContent = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    t.dataset.low = left < 60000 ? '1':'0';
+    if(left<=0){ clearInterval(timerH); finish(); }
+  };
+  tick(); timerH = setInterval(tick, 500);
+}
+
+function cur(){ return DATA.items.find(i=>i.id===S.queue[S.idx]); }
+
+function renderQ(){
+  const it = cur(); if(!it){ finish(); return; }
+  const host = el('qHost'); host.innerHTML='';
+  const lec = LEC[it.lec];
+  el('qMeta').innerHTML = (S.mode==='retry'? '<span dir="rtl">إعادة</span> · ' : '') + `<span dir="ltr">${S.idx+1} / ${S.queue.length}</span> · ${lec.en}`;
+
+  const head = document.createElement('div'); head.className='qhead';
+  const shownNo = S.mode==='retry' ? origNo(it) : S.idx+1;
+  head.innerHTML = `<span class="n">${shownNo}</span><span class="chip">${KINDNAME[it.k]}</span>`+
+    (S.mode==='retry'?`<span class="chip" dir="rtl" style="color:var(--warn)">إعادة الغلط</span>`:'')+
+    (lec.page?`<span class="chip">${pageLabel(lec.page)}</span>`:'')+
+    (it.flag?`<span class="flag" dir="rtl">راجعها</span>`:'')+
+    (it.gap?`<span class="flag" dir="rtl">ناقص في الورق</span>`:'');
+  const card = document.createElement('div'); card.className='card';
+  card.appendChild(head);
+
+  const q = document.createElement('p'); q.className='qtext'; q.textContent=it.q; card.appendChild(q);
+  if(it.gap){ const g=document.createElement('p'); g.className='arline'; g.dir='ltr'; g.style.textAlign='left'; g.textContent='Note: '+it.gap; card.appendChild(g); } if(it.srcnote){ const n=document.createElement('p'); n.className='arline'; n.dir='ltr'; n.style.textAlign='left'; n.textContent='Note: '+it.srcnote; card.appendChild(n); }
+  const ar = document.createElement('p'); ar.className='arline'; ar.dir='rtl'; ar.textContent=it.ar||'—'; ar.classList.toggle('hidden', el('btnAr').getAttribute('aria-pressed')!=='true'); card.appendChild(ar);
+
+  if(it.k==='mcq') renderMcq(card, it);
+  else if(it.k==='tf') renderTf(card, it);
+  else if(it.k==='ord') renderOrd(card, it);
+  else if(it.k==='mat') renderMat(card, it);
+  else renderEssay(card, it);
+
+  host.appendChild(card);
+  const row=document.createElement('div'); row.className='row';
+  if(S.idx>0){
+    const prev=document.createElement('button'); prev.className='btn ghost'; prev.id='btnPrev';
+    prev.setAttribute('aria-label','السؤال السابق'); prev.innerHTML='<span dir="rtl">السابق</span>';
+    prev.onclick=()=>{ S.idx--; renderQ(); save(); };
+    row.appendChild(prev);
+  }
+  const next=document.createElement('button'); next.className='btn'; next.id='btnNext'; next.textContent = S.idx+1<S.queue.length?'Next':'Finish';
+  next.onclick=()=>{ if(S.idx+1<S.queue.length){ S.idx++; renderQ(); save(); } else finish(); };
+  row.appendChild(next);
+  host.appendChild(row);
+  next.focus({preventScroll:true});
+}
+
+function beatsHtml(it, ansHtml, wrongText){
+  let h = '<div class="beats">';
+  h += `<div class="beat"><b>الإجابة الصحيحة:</b><span class="ansbox">${ansHtml}</span></div>`;
+  if(it.why) h += `<div class="beat"><b>ليه دي صح:</b> ${esc(it.why)}</div>`;
+  const wt = (wrongText===undefined ? it.wrong : wrongText);
+  if(wt) h += `<div class="beat w"><b>أهم خيار غلط:</b> ${esc(fmtWrong(wt))}</div>`;
+  h += '</div>';
+  return h;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function live(){ return S.reveal || S.mode!=='exam'; }
+
+/* ---- option order: shuffled on screen, stable for the whole round ---- */
+function shuffleIdx(n){
+  const a=[]; for(let i=0;i<n;i++) a.push(i);
+  for(let i=n-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function orderFor(it){
+  if(!it || !it.opts || !it.opts.length) return [];
+  if(!S.perm) S.perm={};
+  const n=it.opts.length;
+  let o=S.perm[it.id];
+  if(!Array.isArray(o) || o.length!==n){ o=shuffleIdx(n); S.perm[it.id]=o; }
+  return o;
+}
+function dispLetter(it, orig){
+  const d=orderFor(it).indexOf('ABCD'.indexOf(orig));
+  return d<0 ? orig : 'ABCD'[d];
+}
+function dispWrong(it){
+  const w=it.wrong; if(!w) return w;
+  const m=/^([A-D])(\s*«)/.exec(w);
+  return m ? dispLetter(it, m[1])+w.slice(1) : w;
+}
+
+function renderMcq(card, it){
+  const picked = S.picks[it.id];
+  const answered = live() && (picked!==undefined || S.reveal);
+  orderFor(it).forEach((oi, d)=>{
+    const L='ABCD'[d];   /* letter on screen */
+    const O='ABCD'[oi];  /* letter in the bank: what his pick is stored as */
+    const b=document.createElement('button'); b.className='opt'; b.dataset.letter=L; b.dataset.orig=O;
+    b.innerHTML=`<span class="l">${L}</span><span>${esc(it.opts[oi])}</span>`;
+    if(answered){ if(O===it.ans) b.dataset.state='ok'; else if(O===picked) b.dataset.state='bad'; b.disabled=true; }
+    else if(picked!==undefined){ if(O===picked) b.dataset.state='pick'; b.disabled=true; }
+    else b.onclick=()=>{ S.picks[it.id]=O; const okq=(O===it.ans); beep(live() && okq); markWrong(it, !okq); renderQ(); save(); };
+    card.appendChild(b);
+  });
+  if(answered){
+    const w=document.createElement('div'); w.innerHTML=beatsHtml(it, dispLetter(it, it.ans), dispWrong(it)); card.appendChild(w);
+  }
+}
+
+function renderTf(card, it){
+  const picked=S.picks[it.id]; const answered = live() && (picked!==undefined || S.reveal);
+  ['T','F'].forEach(v=>{
+    const b=document.createElement('button'); b.className='opt'; b.dataset.letter=v; b.dataset.orig=v;
+    b.innerHTML=`<span class="l">${v==='T'?'✔':'✘'}</span><span>${v==='T'?'True':'False'}</span>`;
+    if(answered){ if(v===it.ans) b.dataset.state='ok'; else if(v===picked) b.dataset.state='bad'; b.disabled=true; }
+    else if(picked!==undefined){ if(v===picked) b.dataset.state='pick'; b.disabled=true; }
+    else b.onclick=()=>{ S.picks[it.id]=v; const okq=(v===it.ans); beep(live() && okq); markWrong(it, !okq); renderQ(); save(); };
+    card.appendChild(b);
+  });
+  if(answered){ const w=document.createElement('div'); w.innerHTML=beatsHtml(it, it.ans==='T'?'صح':'غلط'); card.appendChild(w); }
+}
+
+function renderOrd(card, it){
+  const key = it.id; const picks = S.picks[key] = S.picks[key] || [];
+  const answered = live() && (picks.length===it.steps.length || S.reveal);
+  const wanted = it.ans.map(n=>n-1);
+  const ul=document.createElement('ul'); ul.className='steps';
+  it.steps.forEach((s,i)=>{
+    const li=document.createElement('li'); li.dataset.idx=i;
+    const pos = picks.indexOf(i);
+    li.innerHTML = `<span class="pos">${pos>=0?pos+1:'·'}</span><span>${esc(s)}</span>`;
+    if(answered){
+      const correctPos = wanted.indexOf(i);
+      li.dataset.state = (correctPos===pos)?'ok':'bad';
+    } else if(pos>=0) li.dataset.pick='1';
+    li.onclick=()=>{ if(answered) return; const at=picks.indexOf(i); if(at>=0) picks.splice(at,1); else picks.push(i); if(picks.length===it.steps.length) markWrong(it, !isRight(it, picks)); beep(true); renderQ(); save(); };
+    ul.appendChild(li);
+  });
+  card.appendChild(ul);
+  if(answered){ const w=document.createElement('div'); w.innerHTML=beatsHtml(it, it.ans.join(' ← ')); card.appendChild(w); }
+}
+
+function renderMat(card, it){
+  const key=it.id; const picks = S.picks[key] = S.picks[key] || {};
+  const answered = live() && (Object.keys(picks).length===it.colA.length || S.reveal);
+  const t=document.createElement('table'); t.className='match';
+  t.innerHTML='<thead><tr><th>Column A</th><th>Match</th></tr></thead>';
+  const tb=document.createElement('tbody');
+  it.colA.forEach((a,i)=>{
+    const tr=document.createElement('tr');
+    const td1=document.createElement('td'); td1.textContent=`${i+1}. ${a}`;
+    const td2=document.createElement('td');
+    if(answered){
+      const correct=it.ans[i];
+      const pickedL=picks[i];
+      td2.innerHTML = `<b style="color:var(--ok)">${correct}</b> ${esc(it.colB[correct.charCodeAt(0)-65])}` + (pickedL && pickedL!==correct ? ` <span style="color:var(--bad)">(you: ${pickedL})</span>`:'');
+    } else {
+      const sel=document.createElement('select'); sel.dataset.row=i;
+      sel.innerHTML='<option value="">—</option>'+it.colB.map((o,j)=>`<option value="${'ABCDEFGH'[j]}">${'ABCDEFGH'[j]} · ${esc(o)}</option>`).join('');
+      sel.value = picks[i]||'';
+      sel.onchange=()=>{ picks[i]=sel.value; if(Object.keys(picks).length===it.colA.length) markWrong(it, !isRight(it, picks)); beep(true); renderQ(); save(); };
+      td2.appendChild(sel);
+    }
+    tr.appendChild(td1); tr.appendChild(td2); tb.appendChild(tr);
+  });
+  t.appendChild(tb); card.appendChild(t);
+  if(answered){ const w=document.createElement('div'); w.innerHTML=beatsHtml(it, it.ans.join(' · ')); card.appendChild(w); }
+}
+
+function renderEssay(card, it){
+  const open = live() && (S.picks[it.id]==='open' || S.reveal);
+  const box=document.createElement('div');
+  if(open){
+    box.innerHTML = `<div class="essay-en"><b>Model answer</b><br>${esc(it.en)}</div>`+
+      `<div class="beats"><div class="beat"><b>المعنى بالعربي:</b> ${esc(it.ans)}</div></div>`;
+  } else {
+    const b=document.createElement('button'); b.className='btn ghost'; b.textContent='Show the model answer';
+    b.onclick=()=>{ S.picks[it.id]='open'; renderQ(); save(); };
+    box.appendChild(b);
+  }
+  card.appendChild(box);
+}
+
+function finish(){
+  clearInterval(timerH);
+  S.done=true;
+  const total=S.queue.length;
+  let correct=0;
+  S.queue.forEach(id=>{
+    const it=DATA.items.find(i=>i.id===id); const p=S.picks[id];
+    if(it.k==='mcq'||it.k==='tf'){ if(p===it.ans) correct++; }
+    else if(it.k==='ord'){ if(Array.isArray(p)&&p.join(',')===it.ans.map(n=>n-1).join(',')) correct++; }
+    else if(it.k==='mat'){ if(p&&Object.keys(p).length===it.colA.length&&it.ans.every((a,i)=>p[i]===a)) correct++; }
+    else correct++; // essay is self-assessed
+  });
+  const pct = Math.round(correct/total*100);
+  el('scoreBig').textContent = pct+'%';
+  el('scoreSub').textContent = `${correct} of ${total} correct · ${S.mode} mode`;
+  const wl=el('wrongList'); wl.innerHTML='';
+  S.queue.forEach(id=>{
+    const it=DATA.items.find(i=>i.id===id); const p=S.picks[id];
+    let bad=false, you='—';
+    if(it.k==='mcq'||it.k==='tf'){ bad = p!==it.ans; you=p?(it.k==='mcq'?dispLetter(it,p):p):'—'; }
+    else if(it.k==='ord'){ bad = !(Array.isArray(p)&&p.join(',')===it.ans.map(n=>n-1).join(',')); you=Array.isArray(p)?p.join(','):'—'; }
+    else if(it.k==='mat'){ bad = !(p&&it.ans.every((a,i)=>p[i]===a)); you=p?Object.values(p).join(''):'—'; }
+    if(bad){
+      const d=document.createElement('div'); d.className='wrongitem';
+      d.innerHTML = `<div style="color:var(--muted);font-size:12px">${LEC[it.lec].en} · ${KINDNAME[it.k]}</div>`+
+        `<div style="margin:4px 0">${esc(it.q)}</div>`+
+        `<div><b>Answer:</b> ${esc(it.k==='ord'?it.ans.join(' ← '):(it.k==='mat'?it.ans.join(' · '):(it.k==='mcq'?dispLetter(it,it.ans):(it.ans==='T'?'True':it.ans==='F'?'False':it.ans))))} · <span style="color:var(--muted)">you: ${esc(you)}</span></div>`;
+      wl.appendChild(d);
+    }
+  });
+  if(S.mode!=='exam') setScore(S.mode+':'+S.lec, pct);
+
+  const rc=el('retryCard'), rbtn=el('btnRetry'), rs=el('retrySub');
+  const wn = wrongCount(S.lec);
+  rc.classList.remove('hidden');
+  if(wn){
+    rbtn.disabled=false;
+    rbtn.textContent = `حل الأسئلة اللي غلطت فيها (${wn})`;
+    rs.textContent = S.lec==='all' ? 'من كل المحاضرات اللي حليتها' : 'من محاضرة ' + LEC[S.lec].ar;
+    rbtn.onclick = ()=> start('retry', S.lec);
+  } else {
+    rbtn.disabled=true;
+    rbtn.textContent = 'مفيش أسئلة غلطت فيها';
+    rs.textContent = 'كل اللي حليته هنا صح — مفيش حاجة تتكرر.';
+    rbtn.onclick = null;
+  }
+  const ac=el('ayahCard');
+  if(ac){
+    const li=DATA.lectures.findIndex(l=>l.id===S.lec);
+    const ay=AYAT[(li<0?0:li)%AYAT.length];
+    el('ayahText').textContent=ay.t; el('ayahCite').textContent=ay.c;
+    ac.classList.remove('hidden');
+  }
+  setBest(S.lec, pct); clearPos(S.lec);
+  show('result'); save();
+}
+
+el('btnBack').onclick=()=>{ clearInterval(timerH); show('home'); S.screen='home'; save(); };
+el('btnHome').onclick=()=>{ show('home'); renderHome(); };
+el('btnAgain').onclick=()=> start(S.mode, S.lec);
+el('btnAr').onclick=()=>{ const b=el('btnAr'); b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')==='true'?'false':'true'); renderQ(); };
+el('btnTheme').onclick=()=>{ settings.theme = settings.theme==='dark'?'light':'dark'; applyTheme(); save(); };
+el('btnSound').onclick=()=>{ settings.sound=!settings.sound; el('btnSound').setAttribute('aria-pressed', settings.sound?'true':'false'); setSoundIcon(); save(); };
+
+const ICON = {
+  soundOn: '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4z"/><path d="M16.5 8.8a4.6 4.6 0 0 1 0 6.4"/><path d="M19 6.3a8 8 0 0 1 0 11.4"/></svg>',
+  soundOff:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg>',
+  moon:    '<svg viewBox="0 0 24 24"><path d="M20.5 13.2A8.3 8.3 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg>',
+  sun:     '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>'
+};
+function setSoundIcon(){ el('btnSound').innerHTML = settings.sound ? ICON.soundOn : ICON.soundOff; }
+function fmtWrong(w){ return String(w).replace(/^([A-D])\s+«/, 'الخيار $1: «'); }
+
+function applyTheme(){ document.documentElement.dataset.theme = settings.theme; el('btnTheme').setAttribute('aria-pressed', settings.theme==='dark'?'true':'false'); el('btnTheme').innerHTML = settings.theme==='dark'? ICON.sun : ICON.moon; }
+el('btnResumeGo').onclick=()=>{ el('resumeModal').classList.add('hidden'); const r=pendResume; pendResume=null; if(r) resumeRound(r.p); };
+el('btnResumeNew').onclick=()=>{ el('resumeModal').classList.add('hidden'); const r=pendResume; pendResume=null; if(r){ clearPos(r.p.lec); start(r.mode, r.p.lec); } };
+el('btnResumeBack').onclick=()=>{ el('resumeModal').classList.add('hidden'); pendResume=null; };
+el('btnSaveImg').onclick=()=>{
+  const c=document.createElement('canvas'); c.width=1080; c.height=1080; const x=c.getContext('2d');
+  x.fillStyle='#1f4d3d'; x.fillRect(0,0,1080,1080);
+  x.fillStyle='#fff'; x.font='700 54px system-ui,sans-serif'; x.fillText('Amour', 70, 120);
+  x.font='400 30px system-ui,sans-serif'; x.fillText('Obstetric Nursing Practical', 70, 175);
+  x.font='800 190px system-ui,sans-serif'; x.fillText(el('scoreBig').textContent, 70, 480);
+  x.font='400 34px system-ui,sans-serif'; x.fillText(el('scoreSub').textContent, 70, 560);
+  x.fillStyle='rgba(255,255,255,.75)'; x.font='400 26px system-ui,sans-serif';
+  x.fillText(new Date().toLocaleDateString(), 70, 980);
+  const a=document.createElement('a'); a.download='amoura-result.png'; a.href=c.toDataURL('image/png'); a.click();
+};
+
+load(); applyTheme(); setSoundIcon(); renderHome();
+if(location.search.includes('selftest')) selftest();
+
+function selftest(){
+  const out=[];
+  const ok=(name,cond)=>out.push((cond?'PASS ':'FAIL ')+name);
+  ok('items 562', DATA.items.length===562);
+  ok('lectures 12', DATA.lectures.filter(l=>l.count).length===12);
+  ok('thermometer types opens vital signs', (BY['vitals'][0]||{}).id==='m61');
+  ok('lecture counts follow the move', BY['vitals'].length===50 && BY['growth'].length===45 && LEC['vitals'].count===50 && LEC['growth'].count===45);
+  ok('no empty why on mcq', DATA.items.filter(i=>i.k==='mcq'&&!i.why).length===0);
+  ok('no empty wrong', DATA.items.filter(i=>(i.k==='mcq'||i.k==='tf')&&!i.wrong).length===0);
+  start('study','pe');
+  /* ---- shuffled option order ---- */
+  const mcqs=DATA.items.filter(i=>i.k==='mcq');
+  const dist={}; let moved=0;
+  mcqs.forEach(i=>{ const L=dispLetter(i,i.ans); dist[L]=(dist[L]||0)+1; if(L!=='B') moved++; });
+  ok('every mcq is a full permutation', mcqs.every(i=>{ const o=orderFor(i); return o.length===i.opts.length && new Set(o).size===o.length; }));
+  ok('correct answer no longer sits on B for most questions', moved>mcqs.length*0.7);
+  ok('correct letter spread over all four options', Object.keys(dist).length===4);
+  const seenOrders=new Set(); for(let i=0;i<60;i++) seenOrders.add(shuffleIdx(4).join(''));
+  ok('shuffle produces many different orders', seenOrders.size>6);
+  const sq=cur(); const ordBefore=orderFor(sq).join('');
+  renderQ();
+  ok('order holds while the same question stays on screen', orderFor(sq).join('')===ordBefore);
+  ok('correct option carries its displayed letter', el('qHost').querySelector('.opt[data-orig="'+sq.ans+'"]').dataset.letter===dispLetter(sq,sq.ans));
+  ok('every displayed option letter is unique', (()=>{ const ls=[...document.querySelectorAll('#qHost .opt')].map(b=>b.dataset.letter); return new Set(ls).size===ls.length && ls.length===sq.opts.length; })());
+  ok('quiz shown', !el('screen-quiz').classList.contains('hidden'));
+  const firstOpt=document.querySelector('#qHost .opt');
+  ok('options render', !!firstOpt);
+  firstOpt.click();
+  ok('feedback after pick', !!document.querySelector('#qHost .beats'));
+  ok('answer box', !!document.querySelector('#qHost .ansbox'));
+  el('btnAr').click();
+  ok('arabic visible', !document.querySelector('#qHost .arline').classList.contains('hidden'));
+  el('btnAr').click();
+  ok('arabic hidden again', document.querySelector('#qHost .arline').classList.contains('hidden'));
+  start('exam','pe');
+  ok('timer shown', !el('timer').classList.contains('hidden'));
+  ok('timer text', /\d\d:\d\d/.test(el('timer').textContent));
+  ok('no reveal in exam', !document.querySelector('#qHost .beats'));
+  document.querySelector('#qHost .opt').click();
+  ok('still no reveal after pick', !document.querySelector('#qHost .beats'));
+  start('reveal','growth');
+  ok('reveal mode shows answer', !!document.querySelector('#qHost .beats'));
+  start('review','all');
+  ok('review queue = flagged', S.queue.length===DATA.items.filter(i=>i.flag||i.gap).length);
+  start('study','all');
+  const ordId = DATA.items.find(i=>i.k==='ord'&&i.lec==='pe').id;
+  S.queue=[ordId]; S.idx=0; renderQ();
+  ok('ordering renders steps', document.querySelectorAll('#qHost .steps li').length>1);
+  el('btnTheme').click();
+  ok('dark theme', document.documentElement.dataset.theme==='dark');
+  el('btnTheme').click();
+  /* ---- previous question, best score, resume ---- */
+  try{ localStorage.removeItem(LSW); localStorage.removeItem(LSB); localStorage.removeItem(LSP); }catch(e){}
+  start('study','out');
+  ok('no previous button on the first question', !document.getElementById('btnPrev'));
+  const a1=cur(); el('qHost').querySelector('.opt[data-orig="'+a1.ans+'"]').click();
+  el('btnNext').click();
+  ok('previous button appears after the first question', !!document.getElementById('btnPrev'));
+  el('btnPrev').click();
+  ok('going back returns to the same question', cur().id===a1.id && S.idx===0);
+  ok('going back keeps his answer and the reason', !!el('qHost').querySelector('.opt[data-state="ok"]') && !!el('qHost').querySelector('.beats'));
+  el('btnNext').click();
+  ok('saved position follows him', (posOf('out')||{}).idx===1);
+  finish();
+  ok('best score recorded for the lecture', bestOf('out')>0);
+  ok('finishing clears the saved position', posOf('out')===null);
+  start('study','out'); el('btnNext').click(); save();
+  openLecture('study','out');
+  ok('coming back offers to continue', !el('resumeModal').classList.contains('hidden') && /وقفت عند سؤال/.test(el('resumeSub').textContent));
+  el('btnResumeGo').click();
+  ok('continue restores where he stopped', S.idx===1 && S.mode==='study' && S.screen==='quiz');
+  el('btnBack').click();
+  openLecture('study','out'); el('btnResumeNew').click();
+  ok('start over begins at the first question', S.idx===0 && (posOf('out')||{}).idx===0);
+  try{ localStorage.removeItem(LSB); localStorage.removeItem(LSP); }catch(e){}
+  start('study','pe');
+
+  /* ---- wrong-answer retry round ---- */
+  try{ localStorage.removeItem(LSW); }catch(e){}
+  markWrong({id:'tf16',k:'tf',lec:'growth'}, true);
+  markWrong({id:'tf17',k:'tf',lec:'growth'}, true);
+  ok('wrong recorded per lecture', wrongCount('growth')===2 && wrongCount('vitals')===0);
+  start('retry','growth');
+  ok('retry queue = wrong items in paper order', S.queue.join(',')==='tf16,tf17');
+  ok('retry keeps original numbering', el('qHost').querySelector('.qhead .n').textContent===String(origNo(cur())));
+  ok('retry shows its chip', !!el('qHost').querySelector('.chip[dir="rtl"]'));
+  const r1=cur();
+  el('qHost').querySelector('.opt[data-orig="'+r1.ans+'"]').click();
+  ok('right answer drops out of the wrong list', wrongCount('growth')===1 && S.queue.length===2);
+  S.idx=1; renderQ();
+  const r2=cur();
+  el('qHost').querySelector('.opt[data-letter="'+(r2.ans==='T'?'F':'T')+'"]').click();
+  ok('wrong answer stays in the wrong list', wrongCount('growth')===1);
+  finish();
+  ok('result offers the retry with its count', el('btnRetry').disabled===false && el('btnRetry').textContent.indexOf('(1)')>=0);
+  ok('ayah line shown with its citation', el('ayahCard').classList.contains('hidden')===false && el('ayahText').textContent.length>10 && el('ayahCite').textContent.indexOf('سورة')===0);
+  try{ localStorage.removeItem(LSW); }catch(e){}
+  start('study','growth'); finish();
+  ok('retry button disabled when nothing is wrong', el('btnRetry').disabled===true);
+  try{ localStorage.removeItem(LSW); }catch(e){}
+  start('study','pe');
+  const d=document.createElement('div'); d.id='selftest-out'; d.textContent=out.join(' | ');
+  document.body.appendChild(d);
+  document.title='SELFTEST '+(out.filter(x=>x.startsWith('FAIL')).length?'FAIL':'OK');
+}
+</script>
+</body>
+</html>
